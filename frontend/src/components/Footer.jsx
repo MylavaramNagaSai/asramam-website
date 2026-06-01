@@ -126,7 +126,11 @@ export default function Footer() {
         {/* Bottom Section: Copyright & Credits */}
         <div className="border-t border-orange-900/50 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
           
-          
+          <div className="flex gap-4 text-orange-600 flex-1">
+            <a href="#" className="hover:text-orange-400 transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-orange-400 transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-orange-400 transition-colors">Refund Policy</a>
+          </div>
           
           {/* UPDATED: Increased size and made your name a clickable link */}
           <div className="text-orange-500/80 text-sm md:text-base flex-1 text-center">

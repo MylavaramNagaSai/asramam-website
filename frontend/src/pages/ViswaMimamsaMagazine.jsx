@@ -8,7 +8,8 @@ export default function ViswaMimamsaMagazine() {
   const endYear = 2026;
   const years = Array.from({ length: endYear - startYear + 1 }, (_, i) => (endYear - i).toString());
 
-  const [selectedYear, setSelectedYear] = useState('2024'); 
+  // CHANGED: Default year is now 2026
+  const [selectedYear, setSelectedYear] = useState('2026'); 
   const [searchQuery, setSearchQuery] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -34,9 +35,12 @@ export default function ViswaMimamsaMagazine() {
 
   // Supercharged efficient filtering engine
   const filteredMagazines = useMemo(() => {
+    // CHANGED: Exclude the 2026 Special Issue from the data pool entirely
+    const baseData = magazineData.filter(mag => !(mag.year === '2026' && mag.monthDisplay === 'Special Issue'));
+
     if (searchQuery.trim() !== '') {
       const query = searchQuery.toLowerCase();
-      return magazineData
+      return baseData
         .filter(mag => 
           mag.year.toLowerCase().includes(query) ||
           mag.monthDisplay.toLowerCase().includes(query) ||
@@ -46,7 +50,7 @@ export default function ViswaMimamsaMagazine() {
     }
 
     // Default: Selected year sorted chronologically by month
-    return magazineData
+    return baseData
       .filter(mag => mag.year === selectedYear)
       .sort((a, b) => {
         const firstMonthA = a.monthDisplay.split('-')[0];
@@ -108,7 +112,8 @@ export default function ViswaMimamsaMagazine() {
               >
                 <div className="max-h-80 overflow-y-auto p-3 grid grid-cols-3 gap-2 bg-gradient-to-b from-white to-orange-50/30 custom-scrollbar">
                   {years.map(y => {
-                    const hasData = magazineData.some(m => m.year === y);
+                    // Make sure the dropdown also knows we excluded the special issue if it was the ONLY item in 2026
+                    const hasData = magazineData.some(m => m.year === y && !(m.year === '2026' && m.monthDisplay === 'Special Issue'));
                     return (
                       <button
                         key={y}

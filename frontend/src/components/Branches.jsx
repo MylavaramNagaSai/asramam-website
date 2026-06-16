@@ -12,7 +12,7 @@ export default function Branches() {
       name: "Sri Sathyanandha Asramam",
       address: "Inamadugu Village, Kovur Mandal, Nellore District, AP - 524137",
       phone: "+91 94402 79712",
-      image: "/main-complex.jpg" // Using your actual HQ image!
+      image: "/main-complex.jpg" 
     },
     { id: 1, isHQ: false, city: "Mumbai", name: "Bhagavan Sri Satyananda Maharshi Bhakta Mandali", address: "Mumbai, Maharashtra" },
     { id: 2, isHQ: false, city: "Worli, Mumbai", name: "Gita Satsangamu", address: "Worli, Mumbai, Maharashtra" },
@@ -29,7 +29,17 @@ export default function Branches() {
     { id: 13, isHQ: false, city: "Timmapur", name: "Bhagavan Sri Satyananda Maharshi Bhakta Mandali", address: "Timmapur" },
     { id: 14, isHQ: false, city: "Vempet", name: "Sri Ramakrishna Sankeertana Mandali", address: "Vempet" },
     { id: 15, isHQ: false, city: "Ailapur", name: "Bhagavan Sri Satyananda Maharshi Gitashramamu", address: "Ailapur" },
-    { id: 16, isHQ: false, city: "Korutla", name: "Sri Satyananda Gayatri Ashramamu", address: "Korutla, Telangana" },
+    
+    // UPDATED: Korutla Branch with Image and precise details from poster!
+    { 
+      id: 16, 
+      isHQ: false, 
+      city: "Korutla", 
+      name: "Sri Satyananda Gayatri Gita Ashram", 
+      address: "Korutla, Jagitial District, Telangana - 505326",
+      image: "./asramamimages/korutla-ashram.jpg" // Note: If you put it in asramamimages folder, change this to "/asramamimages/korutla-ashram.jpg"
+    },
+    
     { id: 17, isHQ: false, city: "Chintakunta", name: "Sri Satyanandasramamu", address: "Chintakunta" },
     { id: 18, isHQ: false, city: "Keshapur", name: "Sri Satyananda Maharshi Gitashramamu", address: "Keshapur" },
     { id: 19, isHQ: false, city: "Jagtial", name: "Bhagavan Sri Satyananda Maharshi Bhakta Mandali", address: "Jagtial, Telangana" },
@@ -72,10 +82,21 @@ export default function Branches() {
           >
             
             {/* Image / Header Block */}
-            <div className={`relative overflow-hidden ${branch.isHQ ? 'md:w-2/5 lg:w-1/3 h-56 md:h-auto' : 'h-32 bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center border-b border-orange-100'}`}>
+            <div className={`relative overflow-hidden w-full ${
+              branch.isHQ 
+                ? 'md:w-2/5 lg:w-1/3 h-56 md:h-auto' 
+                : branch.image 
+                  ? 'h-64 bg-[#f8f9f4] border-b border-orange-100' // Taller height for beautiful posters
+                  : 'h-32 bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center border-b border-orange-100'
+            }`}>
               
               {branch.image ? (
-                <img src={branch.image} alt={branch.city} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                <img 
+                  src={branch.image} 
+                  alt={branch.city} 
+                  // Use object-cover for the HQ building, but object-contain for posters so no text gets cut off!
+                  className={`w-full h-full transition-transform duration-700 hover:scale-105 ${branch.isHQ ? 'object-cover' : 'object-contain p-2'}`} 
+                />
               ) : (
                 <span className="text-orange-300 text-6xl opacity-30 select-none">ॐ</span>
               )}

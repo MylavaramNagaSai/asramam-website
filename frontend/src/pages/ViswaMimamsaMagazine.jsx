@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Download, Calendar, BookOpen, FileText, ChevronDown, Filter, Eye, Search, Lock, Timer } from 'lucide-react';
+import { Download, Calendar, BookOpen, FileText, ChevronDown, Filter, Eye, Search, Lock, Timer, Library } from 'lucide-react';
 import magazineData from '../data/magazineData.json'; 
 
 export default function ViswaMimamsaMagazine() {
@@ -18,8 +18,9 @@ export default function ViswaMimamsaMagazine() {
   
   const baseUrl = import.meta.env.BASE_URL;
 
-  // The precise unlock date: July 1, 2026 at 00:00:00 IST
+  // Key Dates
   const julyUnlockDate = new Date('2026-07-01T00:00:00+05:30');
+  const pubStartDate = useMemo(() => new Date('1947-11-01T00:00:00+05:30'), []); // Publication Start
 
   const monthOrder = {
     "January": 1, "February": 2, "March": 3, "April": 4,
@@ -27,7 +28,7 @@ export default function ViswaMimamsaMagazine() {
     "September": 9, "October": 10, "November": 11, "December": 12
   };
 
-  // Ticks every second for the live countdown
+  // Ticks every second for both the countdown and the elapsed publication timer
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentTime(new Date());
@@ -46,10 +47,46 @@ export default function ViswaMimamsaMagazine() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Format the time difference into a readable string (e.g., "14d 13h 46m 29s")
+  // Calculate Exact Elapsed Time since 1947
+  const elapsedTime = useMemo(() => {
+    let years = currentTime.getFullYear() - pubStartDate.getFullYear();
+    let months = currentTime.getMonth() - pubStartDate.getMonth();
+    let days = currentTime.getDate() - pubStartDate.getDate();
+    let hours = currentTime.getHours() - pubStartDate.getHours();
+    let minutes = currentTime.getMinutes() - pubStartDate.getMinutes();
+    let seconds = currentTime.getSeconds() - pubStartDate.getSeconds();
+
+    if (seconds < 0) { minutes -= 1; seconds += 60; }
+    if (minutes < 0) { hours -= 1; minutes += 60; }
+    if (hours < 0) { days -= 1; hours += 24; }
+    if (days < 0) {
+        months -= 1;
+        const prevMonth = new Date(currentTime.getFullYear(), currentTime.getMonth(), 0);
+        days += prevMonth.getDate();
+    }
+    if (months < 0) {
+        years -= 1;
+        months += 12;
+    }
+    return { years, months, days, hours, minutes, seconds };
+  }, [currentTime, pubStartDate]);
+
+  // DYNAMIC TOTAL PUBLICATIONS CALCULATION (Nov 1947 to Current Month)
+  const expectedTotalEditions = useMemo(() => {
+    const currentYear = currentTime.getFullYear();
+    const currentMonth = currentTime.getMonth(); // 0-indexed (June is 5)
+    const startYearPub = 1947;
+    const startMonthPub = 10; // November is 10
+    
+    // Calculate total months inclusive of the current month
+    const totalMonths = (currentYear - startYearPub) * 12 + (currentMonth - startMonthPub) + 1;
+    return totalMonths > 0 ? totalMonths : 0;
+  }, [currentTime]);
+
+  // Format the time difference for the future unlock
   const formatTimeLeft = (targetDate, current) => {
     const difference = +targetDate - +current;
-    if (difference <= 0) return null; // Time is up!
+    if (difference <= 0) return null;
 
     const d = Math.floor(difference / (1000 * 60 * 60 * 24));
     const h = Math.floor((difference / (1000 * 60 * 60)) % 24);
@@ -99,15 +136,49 @@ export default function ViswaMimamsaMagazine() {
     <div className="max-w-7xl mx-auto px-4 py-12 min-h-screen">
       
       {/* Title Area */}
-      <h1 className="text-3xl md:text-5xl font-extrabold text-orange-950 flex items-center justify-center gap-3 md:gap-4 mb-4 glow-text text-center">
+      <h1 className="text-3xl md:text-5xl font-extrabold text-orange-950 flex items-center justify-center gap-3 md:gap-4 mb-6 glow-text text-center">
         <span className="text-orange-600 text-4xl md:text-5xl">ॐ</span>
         Sri Viswa Mimamsa Monthly
         <span className="text-orange-600 text-4xl md:text-5xl">ॐ</span>
       </h1>
-      
-      <p className="text-center text-orange-800/80 italic font-medium mb-10 border-b-2 border-orange-200 pb-6 max-w-3xl mx-auto text-base md:text-lg">
-        The official magazine of Sri Satyanandasramam. Search or select a year below to read the sacred monthly publications dating back to November 1947.
-      </p>
+
+      {/* PUBLICATION STATS & TIMER BANNER */}
+      <div className="bg-gradient-to-r from-orange-50 via-white to-orange-50 border-y-2 border-orange-200 py-6 mb-10 max-w-4xl mx-auto shadow-[0_0_15px_rgba(251,146,60,0.1)] flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 text-center rounded-3xl">
+        
+        {/* Total Count */}
+        <div className="flex flex-col items-center">
+          <div className="flex items-center gap-2 text-orange-600 mb-1">
+            <Library size={18} />
+            <span className="text-xs font-bold uppercase tracking-widest text-orange-800">Total Editions Published</span>
+          </div>
+          <p className="text-4xl font-black text-orange-950 drop-shadow-sm leading-none">
+            {expectedTotalEditions}
+          </p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-orange-500 mt-2 bg-orange-100/50 px-3 py-1 rounded-full border border-orange-200/50">
+            Digitally Archived: {magazineData.length}
+          </p>
+        </div>
+
+        {/* Divider */}
+        <div className="hidden md:block w-px h-16 bg-gradient-to-b from-transparent via-orange-300 to-transparent"></div>
+
+        {/* Live Journey Timer */}
+        <div className="flex flex-col items-center">
+          <div className="flex items-center gap-2 text-orange-600 mb-2">
+            <Timer size={18} />
+            <span className="text-xs font-bold uppercase tracking-widest text-orange-800">Publishing Journey Since Nov 1947</span>
+          </div>
+          <div className="flex gap-2 text-center font-mono text-orange-950 font-bold bg-white px-4 py-2 rounded-xl border border-orange-100 shadow-inner">
+            <div className="flex flex-col"><span className="text-lg leading-none">{elapsedTime.years}</span><span className="text-[9px] text-orange-500">YRS</span></div><span className="text-orange-300">:</span>
+            <div className="flex flex-col"><span className="text-lg leading-none">{elapsedTime.months}</span><span className="text-[9px] text-orange-500">MOS</span></div><span className="text-orange-300">:</span>
+            <div className="flex flex-col"><span className="text-lg leading-none">{elapsedTime.days}</span><span className="text-[9px] text-orange-500">DYS</span></div><span className="text-orange-300">:</span>
+            <div className="flex flex-col"><span className="text-lg leading-none">{elapsedTime.hours}</span><span className="text-[9px] text-orange-500">HRS</span></div><span className="text-orange-300">:</span>
+            <div className="flex flex-col"><span className="text-lg leading-none">{elapsedTime.minutes}</span><span className="text-[9px] text-orange-500">MIN</span></div><span className="text-orange-300">:</span>
+            <div className="flex flex-col"><span className="text-lg leading-none text-orange-600">{elapsedTime.seconds}</span><span className="text-[9px] text-orange-500">SEC</span></div>
+          </div>
+        </div>
+
+      </div>
 
       {/* LUXURY CONTROL PANEL */}
       <div className="bg-white rounded-3xl p-5 md:p-6 shadow-xl border border-orange-100 mb-8 max-w-5xl mx-auto flex flex-col md:flex-row gap-4 items-center relative z-20">
@@ -117,7 +188,7 @@ export default function ViswaMimamsaMagazine() {
           <Search className="absolute left-4 top-3.5 text-orange-600/50" size={20} />
           <input 
             type="text"
-            placeholder="Search across 80 years (e.g., 'October 1999', 'Special')..."
+            placeholder="Search across 80 years (e.g., 'October 1999')..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-12 pr-4 py-3 bg-orange-50/50 border border-orange-100 rounded-2xl text-orange-950 placeholder-orange-900/40 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:bg-white transition-all text-sm md:text-base font-medium shadow-inner"

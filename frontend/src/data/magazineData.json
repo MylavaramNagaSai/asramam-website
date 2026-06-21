@@ -2171,6 +2171,46 @@
   },
   {
     "year": "1951",
+    "monthDisplay": "June",
+    "fileName": "1951/June 1951.pdf"
+  },
+  {
+    "year": "1951",
+    "monthDisplay": "February",
+    "fileName": "1951/Febuary 1951.pdf"
+  },
+  {
+    "year": "1951",
+    "monthDisplay": "May",
+    "fileName": "1951/May 1951.pdf"
+  },
+  {
+    "year": "1951",
+    "monthDisplay": "August",
+    "fileName": "1951/August 1951.pdf"
+  },
+  {
+    "year": "1951",
+    "monthDisplay": "July",
+    "fileName": "1951/July 1951.pdf"
+  },
+  {
+    "year": "1951",
+    "monthDisplay": "October",
+    "fileName": "1951/October 1951.pdf"
+  },
+  {
+    "year": "1951",
+    "monthDisplay": "April",
+    "fileName": "1951/April 1951.pdf"
+  },
+  {
+    "year": "1951",
+    "monthDisplay": "September",
+    "fileName": "1951/September 1951.pdf"
+  },
+  {
+    "year": "1951",
     "monthDisplay": "January",
     "fileName": "1951/January 1951.pdf"
   },
@@ -2446,8 +2486,58 @@
   },
   {
     "year": "1950",
+    "monthDisplay": "April",
+    "fileName": "1950/April 1950_compressed.pdf"
+  },
+  {
+    "year": "1950",
+    "monthDisplay": "July",
+    "fileName": "1950/July 1950_compressed.pdf"
+  },
+  {
+    "year": "1950",
+    "monthDisplay": "November",
+    "fileName": "1950/November 1950.pdf"
+  },
+  {
+    "year": "1950",
+    "monthDisplay": "May",
+    "fileName": "1950/May 1950_compressed.pdf"
+  },
+  {
+    "year": "1950",
+    "monthDisplay": "September",
+    "fileName": "1950/September 1950.pdf"
+  },
+  {
+    "year": "1950",
+    "monthDisplay": "January",
+    "fileName": "1950/January 1950.pdf"
+  },
+  {
+    "year": "1950",
+    "monthDisplay": "August",
+    "fileName": "1950/August 1950_compressed.pdf"
+  },
+  {
+    "year": "1950",
+    "monthDisplay": "February",
+    "fileName": "1950/February 1950.pdf"
+  },
+  {
+    "year": "1950",
+    "monthDisplay": "June",
+    "fileName": "1950/June 1950_compressed.pdf"
+  },
+  {
+    "year": "1950",
     "monthDisplay": "December",
     "fileName": "1950/December 1950.pdf"
+  },
+  {
+    "year": "1950",
+    "monthDisplay": "October",
+    "fileName": "1950/October 1950.pdf"
   },
   {
     "year": "1953",
@@ -3843,6 +3933,61 @@
     "year": "2011",
     "monthDisplay": "June",
     "fileName": "2011/June 2011.pdf"
+  },
+  {
+    "year": "1949",
+    "monthDisplay": "February",
+    "fileName": "1949/Feburary & March 1949.pdf"
+  },
+  {
+    "year": "1949",
+    "monthDisplay": "December",
+    "fileName": "1949/December 1949.pdf"
+  },
+  {
+    "year": "1949",
+    "monthDisplay": "July",
+    "fileName": "1949/July 1949.pdf"
+  },
+  {
+    "year": "1949",
+    "monthDisplay": "June",
+    "fileName": "1949/June 1949.pdf"
+  },
+  {
+    "year": "1949",
+    "monthDisplay": "November",
+    "fileName": "1949/November 1949.pdf"
+  },
+  {
+    "year": "1949",
+    "monthDisplay": "January",
+    "fileName": "1949/January 1949.pdf"
+  },
+  {
+    "year": "1949",
+    "monthDisplay": "May",
+    "fileName": "1949/May 1949.pdf"
+  },
+  {
+    "year": "1949",
+    "monthDisplay": "September",
+    "fileName": "1949/Sepetember 1949.pdf"
+  },
+  {
+    "year": "1949",
+    "monthDisplay": "October",
+    "fileName": "1949/October 1949.pdf"
+  },
+  {
+    "year": "1949",
+    "monthDisplay": "August",
+    "fileName": "1949/August 1949.pdf"
+  },
+  {
+    "year": "1949",
+    "monthDisplay": "April",
+    "fileName": "1949/April 1949.pdf"
   },
   {
     "year": "1968",

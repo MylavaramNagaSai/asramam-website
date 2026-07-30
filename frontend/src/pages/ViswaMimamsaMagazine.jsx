@@ -18,8 +18,8 @@ export default function ViswaMimamsaMagazine() {
   
   const baseUrl = import.meta.env.BASE_URL;
 
-  // Key Dates
-  const julyUnlockDate = new Date('2026-07-01T00:00:00+05:30');
+  // Key Dates - UPDATED FOR AUGUST
+  const augustUnlockDate = new Date('2026-08-01T00:00:00+05:30');
   const pubStartDate = useMemo(() => new Date('1947-11-01T00:00:00+05:30'), []); // Publication Start
 
   const monthOrder = {
@@ -74,9 +74,9 @@ export default function ViswaMimamsaMagazine() {
   // DYNAMIC TOTAL PUBLICATIONS CALCULATION (Nov 1947 to Current Month)
   const expectedTotalEditions = useMemo(() => {
     const currentYear = currentTime.getFullYear();
-    const currentMonth = currentTime.getMonth(); // 0-indexed (June is 5)
+    const currentMonth = currentTime.getMonth(); 
     const startYearPub = 1947;
-    const startMonthPub = 10; // November is 10
+    const startMonthPub = 10; 
     
     // Calculate total months inclusive of the current month
     const totalMonths = (currentYear - startYearPub) * 12 + (currentMonth - startMonthPub) + 1;
@@ -101,13 +101,13 @@ export default function ViswaMimamsaMagazine() {
     // Exclude the 2026 Special Issue
     let baseData = magazineData.filter(mag => !(mag.year === '2026' && mag.monthDisplay === 'Special Issue'));
 
-    // FAIL-SAFE: If July 2026 is missing from JSON, manually inject it so the tile always shows
-    const hasJuly2026 = baseData.some(mag => mag.year === '2026' && mag.monthDisplay === 'July');
-    if (!hasJuly2026) {
+    // FAIL-SAFE: Inject August 2026 so the tile always shows and locks correctly
+    const hasAugust2026 = baseData.some(mag => mag.year === '2026' && mag.monthDisplay === 'August');
+    if (!hasAugust2026) {
       baseData.push({
         year: '2026',
-        monthDisplay: 'July',
-        fileName: '2026/2026 Jul.pdf'
+        monthDisplay: 'August',
+        fileName: '2026/2026 Aug.pdf'
       });
     }
 
@@ -220,7 +220,7 @@ export default function ViswaMimamsaMagazine() {
                 <div className="max-h-80 overflow-y-auto p-3 grid grid-cols-3 gap-2 bg-gradient-to-b from-white to-orange-50/30 custom-scrollbar">
                   {years.map(y => {
                     const hasData = magazineData.some(m => m.year === y && !(m.year === '2026' && m.monthDisplay === 'Special Issue'));
-                    // Ensure 2026 always shows as available since we force-injected July
+                    // Ensure 2026 always shows as available since we force-injected August
                     const isAvailable = y === '2026' ? true : hasData;
                     return (
                       <button
@@ -269,10 +269,10 @@ export default function ViswaMimamsaMagazine() {
             filteredMagazines.map((mag, index) => {
               const cleanFileName = mag.fileName.split('/').pop();
               
-              // LOCK LOGIC
-              const isJuly2026 = mag.year === '2026' && mag.monthDisplay === 'July';
-              const isLocked = isJuly2026 && (currentTime < julyUnlockDate);
-              const timeLeft = isLocked ? formatTimeLeft(julyUnlockDate, currentTime) : null;
+              // NEW LOCK LOGIC FOR AUGUST
+              const isAugust2026 = mag.year === '2026' && mag.monthDisplay === 'August';
+              const isLocked = isAugust2026 && (currentTime < augustUnlockDate);
+              const timeLeft = isLocked ? formatTimeLeft(augustUnlockDate, currentTime) : null;
               
               return (
                 <motion.div

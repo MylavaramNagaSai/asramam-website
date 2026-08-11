@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { AlertTriangle, Phone, User } from 'lucide-react'; // Added icons for the warning screen
 
 // Global Components (These show on EVERY page)
 import Navbar from './components/Navbar';
@@ -42,9 +43,67 @@ import ContactUs from './pages/ContactUs';
 import Lineage from './pages/Lineage';
 import Philosophy from './pages/Philosophy';
 import VideoDiscourses from './pages/VideoDiscourses';
-import SatsangPopup from './components/SatsangPopup'; // Adjust path if necessary
+import SatsangPopup from './components/SatsangPopup';
 
 function App() {
+  
+  // ==========================================
+  // 🔴 MASTER KILL SWITCH 🔴
+  // Set to 'true' to show the Server Expired screen.
+  // Set to 'false' to bring the website back online.
+  // ==========================================
+  const isServerExpired = true; 
+
+  if (isServerExpired) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-center p-4 font-sans">
+        <div className="bg-white p-8 md:p-12 rounded-2xl shadow-2xl border-t-4 border-red-600 max-w-lg w-full text-center relative overflow-hidden">
+          
+          {/* Warning Icon */}
+          <div className="w-20 h-20 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm border border-red-100">
+            <AlertTriangle size={40} />
+          </div>
+          
+          {/* Main Message */}
+          <h1 className="text-2xl md:text-3xl font-black text-gray-900 mb-4 tracking-tight">
+            Server Expired
+          </h1>
+          <div className="w-16 h-1 bg-red-500 mx-auto rounded-full mb-6"></div>
+          <p className="text-gray-600 mb-8 text-base md:text-lg leading-relaxed">
+            The server hosting this website has expired. Please renew the server subscription to restore access or contact the website developer.
+          </p>
+          
+          {/* Contact Details Box */}
+          <div className="bg-gray-50 rounded-xl p-6 text-left border border-gray-200 shadow-inner">
+            <h2 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4 border-b border-gray-200 pb-2">
+              Developer Contact Information
+            </h2>
+            
+            <div className="flex items-center gap-4 mb-4">
+              <div className="bg-white p-2 rounded-lg shadow-sm border border-gray-200 text-gray-500">
+                <User size={20} />
+              </div>
+              <span className="text-gray-900 font-bold text-lg">Mylavaram Naga Sai</span>
+            </div>
+            
+            <div className="flex items-center gap-4">
+              <div className="bg-white p-2 rounded-lg shadow-sm border border-gray-200 text-green-600">
+                <Phone size={20} />
+              </div>
+              <a href="tel:+918897988001" className="text-gray-900 font-bold text-lg hover:text-green-600 transition-colors">
+                +91-8897988001
+              </a>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    );
+  }
+
+  // ==========================================
+  // NORMAL WEBSITE CODE (Runs only if switch is 'false')
+  // ==========================================
   return (
     <Router>
       <div className="min-h-screen relative font-sans flex flex-col">
@@ -91,9 +150,7 @@ function App() {
             <Route path="/philosophy" element={<Philosophy />} />
             <Route path="/video-discourses" element={<VideoDiscourses />} />
             <Route path="/satsang-popup" element={<SatsangPopup />} />
-            
           </Routes>
-
         </div>
 
         {/* Global Footer Components */}

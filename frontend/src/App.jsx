@@ -52,7 +52,7 @@ function App() {
   // Set to 'true' to show the Server Expired screen.
   // Set to 'false' to bring the website back online.
   // ==========================================
-  const isServerExpired = true; 
+  const isServerExpired = false; 
 
   if (isServerExpired) {
     return (

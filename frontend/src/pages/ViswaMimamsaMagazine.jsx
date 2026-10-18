@@ -18,8 +18,8 @@ export default function ViswaMimamsaMagazine() {
   
   const baseUrl = import.meta.env.BASE_URL;
 
-  // Key Dates - UPDATED FOR OCTOBER
-  const octoberUnlockDate = new Date('2026-10-01T00:00:00+05:30');
+  // Key Dates - UPDATED FOR NOVEMBER
+  const novemberUnlockDate = new Date('2026-11-01T00:00:00+05:30');
   const pubStartDate = useMemo(() => new Date('1947-11-01T00:00:00+05:30'), []); // Publication Start
 
   const monthOrder = {
@@ -101,13 +101,13 @@ export default function ViswaMimamsaMagazine() {
     // Exclude the 2026 Special Issue
     let baseData = magazineData.filter(mag => !(mag.year === '2026' && mag.monthDisplay === 'Special Issue'));
 
-    // FAIL-SAFE: Inject October 2026 so the tile always shows and locks correctly
-    const hasOctober2026 = baseData.some(mag => mag.year === '2026' && mag.monthDisplay === 'October');
-    if (!hasOctober2026) {
+    // FAIL-SAFE: Inject November 2026 so the tile always shows and locks correctly
+    const hasNovember2026 = baseData.some(mag => mag.year === '2026' && mag.monthDisplay === 'November');
+    if (!hasNovember2026) {
       baseData.push({
         year: '2026',
-        monthDisplay: 'October',
-        fileName: '2026/2026 Oct.pdf'
+        monthDisplay: 'November',
+        fileName: '2026/2026 Nov.pdf'
       });
     }
 
@@ -220,7 +220,7 @@ export default function ViswaMimamsaMagazine() {
                 <div className="max-h-80 overflow-y-auto p-3 grid grid-cols-3 gap-2 bg-gradient-to-b from-white to-orange-50/30 custom-scrollbar">
                   {years.map(y => {
                     const hasData = magazineData.some(m => m.year === y && !(m.year === '2026' && m.monthDisplay === 'Special Issue'));
-                    // Ensure 2026 always shows as available since we force-injected October
+                    // Ensure 2026 always shows as available since we force-injected November
                     const isAvailable = y === '2026' ? true : hasData;
                     return (
                       <button
@@ -269,10 +269,10 @@ export default function ViswaMimamsaMagazine() {
             filteredMagazines.map((mag, index) => {
               const cleanFileName = mag.fileName.split('/').pop();
               
-              // NEW LOCK LOGIC FOR OCTOBER
-              const isOctober2026 = mag.year === '2026' && mag.monthDisplay === 'October';
-              const isLocked = isOctober2026 && (currentTime < octoberUnlockDate);
-              const timeLeft = isLocked ? formatTimeLeft(octoberUnlockDate, currentTime) : null;
+              // NEW LOCK LOGIC FOR NOVEMBER
+              const isNovember2026 = mag.year === '2026' && mag.monthDisplay === 'November';
+              const isLocked = isNovember2026 && (currentTime < novemberUnlockDate);
+              const timeLeft = isLocked ? formatTimeLeft(novemberUnlockDate, currentTime) : null;
               
               return (
                 <motion.div

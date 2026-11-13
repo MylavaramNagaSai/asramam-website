@@ -1,10 +1,8 @@
 import React from 'react';
-import { motion } from 'framer-motion'; 
 import { Link } from 'react-router-dom';
 
 export default function DashboardGrid() {
   
-  // The daily schedule
   const dailySchedules = [
     { time: "05:00 - 6:00", event: "Geetha Parayanam" },
     { time: "06:30 - 08:30", event: "Bhagavadgeetha classes to kids" },
@@ -15,10 +13,7 @@ export default function DashboardGrid() {
     { time: "20:00", event: "Tarakeswara Mandiram Closure Timing" }
   ];
 
-  const loopingSchedules = [...dailySchedules, ...dailySchedules, ...dailySchedules];
-
-  // The New Important Dates Array (With 2026 Dates)
-  const importantDates = [
+  const rawImportantDates = [
     { date: "Feb 15, 2026", event: "Maha Shivaratri & Satyananda Maharshi Jayanthi" },
     { date: "Mar 27, 2026", event: "Sri Rama Navami" },
     { date: "", event: "Nityanandha Teertha Swami Aradhana" },
@@ -30,8 +25,7 @@ export default function DashboardGrid() {
     { date: "Dec 20, 2026", event: "Margashira Sudha Ekadasi & Geetha Jayanthi" }
   ];
 
-  // The New Detailed Upcoming Festivals Array (2026-2027)
-  const upcomingFestivals = [
+  const rawUpcomingFestivals = [
     { date: "May 25, 2026", day: "Monday", title: "Sri Narasimha Jayanti", tithi: "Vaisakha Suddha Chaturdashi", desc: "The divine appearance day of Lord Narasimha Swamy. Special Abhishekam and Sahasranama Archana will be performed at dusk." },
     { date: "May 31, 2026", day: "Sunday", title: "Kurma Jayanti / Buddha Purnima", tithi: "Vaisakha Suddha Purnima", desc: "Observance of the second incarnation of Lord Vishnu (Kurma Avatar) and the birth of Gautama Buddha. Satyanarayana Swamy Vratam will be held." },
     { date: "June 25, 2026", day: "Thursday", title: "Nirjala Ekadashi", tithi: "Jyeshtha Suddha Ekadashi", desc: "The most stringent and sacred Ekadashi of the year. Devotees observe a strict waterless fast to attain the merit of all 24 Ekadashis." },
@@ -62,39 +56,54 @@ export default function DashboardGrid() {
     { date: "April 15, 2027", day: "Thursday", title: "Sri Rama Navami", tithi: "Chaitra Suddha Navami", desc: "The divine appearance day of Lord Rama. The grand Sri Sita Rama Kalyanam will be performed at the Mandiram." }
   ];
 
+  // === DYNAMIC DATE FILTER LOGIC ===
+  const today = new Date();
+  today.setHours(0, 0, 0, 0); // Reset time to midnight for accurate comparison
+  
+  const nextYear = new Date(today);
+  nextYear.setFullYear(today.getFullYear() + 1);
+
+  const filterEventsByDate = (events) => {
+    return events.filter(event => {
+      // Keep events that have no specific date (TBD)
+      if (!event.date) return true; 
+
+      // Handle ranges like "Nov 9 - Dec 8, 2026" by evaluating the end date
+      const dateParts = event.date.split('-');
+      const dateToEvaluate = dateParts.length > 1 ? dateParts[1].trim() : dateParts[0].trim();
+      
+      const eventDate = new Date(dateToEvaluate);
+      
+      // If parsing fails somehow, don't hide the event
+      if (isNaN(eventDate)) return true;
+
+      // Only show events strictly between today and exactly one year from today
+      return eventDate >= today && eventDate <= nextYear;
+    });
+  };
+
+  const importantDates = filterEventsByDate(rawImportantDates);
+  const upcomingFestivals = filterEventsByDate(rawUpcomingFestivals);
+
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
-      {/* Restored back to 4 columns to fit the new Important Dates section */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-        {/* COLUMN 1: Daily Schedule (Infinite Loop Scroll) */}
-        <div className="flex flex-col rounded-md shadow-lg overflow-hidden border-2 border-amber-800/20 bg-[#fdf6e3] h-full">
+        {/* COLUMN 1: Daily Schedule (Manual Scroll) */}
+        <div className="flex flex-col rounded-md shadow-lg overflow-hidden border-2 border-amber-800/20 bg-[#fdf6e3] h-[380px]">
           <div className="bg-gradient-to-r from-amber-800 to-amber-700 text-amber-50 font-bold py-3 px-4 text-center border-b-4 border-amber-900/50 z-10 shadow-sm relative">
             Day Schedules
           </div>
-          
-          <div className="relative flex-grow overflow-hidden p-4 h-64">
-             <div className="absolute top-0 left-0 w-full h-8 bg-gradient-to-b from-[#fdf6e3] to-transparent z-10 pointer-events-none"></div>
-             <div className="absolute bottom-0 left-0 w-full h-8 bg-gradient-to-t from-[#fdf6e3] to-transparent z-10 pointer-events-none"></div>
-
-             <motion.div 
-               className="flex flex-col gap-4"
-               animate={{ y: ["0%", "-50%"] }}
-               transition={{
-                 ease: "linear",
-                 duration: 20, 
-                 repeat: Infinity,
-               }}
-             >
-               {loopingSchedules.map((item, index) => (
-                 <div key={index} className="border-b border-amber-800/20 pb-2">
+          <div className="flex-grow overflow-y-auto p-4 custom-scrollbar">
+             <div className="flex flex-col gap-4">
+               {dailySchedules.map((item, index) => (
+                 <div key={index} className="border-b border-amber-800/20 pb-2 last:border-0">
                    <p className="text-amber-900 font-bold text-sm">{item.time}</p>
                    <p className="text-amber-950 text-sm">{item.event}</p>
                  </div>
                ))}
-             </motion.div>
+             </div>
           </div>
-
           <div className="bg-amber-100 border-t border-amber-800/20 p-2 text-center z-10 relative">
             <p className="text-[11px] text-amber-900 italic font-medium leading-tight">
               Timings and schedules may vary or extend based on festivals and special occasions.
@@ -102,72 +111,65 @@ export default function DashboardGrid() {
           </div>
         </div>
 
-        {/* COLUMN 2: Important Dates (Yo-Yo Scroll) */}
-        <div className="flex flex-col rounded-md shadow-lg overflow-hidden border-2 border-orange-200 bg-white h-full">
+        {/* COLUMN 2: Important Dates (Manual Scroll) */}
+        <div className="flex flex-col rounded-md shadow-lg overflow-hidden border-2 border-orange-200 bg-white h-[380px]">
           <div className="bg-gradient-to-r from-orange-600 to-orange-500 text-white font-bold py-3 px-4 text-center z-10 shadow-sm relative">
-            Important Dates 2026
+            Important Dates
           </div>
-          
-          <div className="relative flex-grow overflow-hidden p-4 h-64 bg-orange-50/30">
-             <div className="absolute top-0 left-0 w-full h-8 bg-gradient-to-b from-orange-50 to-transparent z-10 pointer-events-none"></div>
-             <div className="absolute bottom-0 left-0 w-full h-8 bg-gradient-to-t from-orange-50 to-transparent z-10 pointer-events-none"></div>
-
-             <motion.div 
-               className="flex flex-col gap-4 pt-2 pb-6"
-               animate={{ y: ["0%", "-60%"] }}
-               transition={{
-                 ease: "linear",
-                 duration: 15, 
-                 repeat: Infinity,
-                 repeatType: "reverse" // This creates the top-to-bottom, then bottom-to-top effect
-               }}
-             >
-               {importantDates.map((item, index) => (
-                 <div key={index} className="border-b border-orange-200 pb-2">
-                   {/* If there is a date, show it. If it's empty, show a placeholder so you can fill it later */}
-                   {item.date ? (
-                     <p className="text-orange-600 font-bold text-xs uppercase tracking-wider">{item.date}</p>
-                   ) : (
-                     <p className="text-gray-400 font-bold text-[10px] uppercase tracking-wider italic">Date to be announced</p>
-                   )}
-                   <p className="text-orange-950 font-medium text-sm mt-0.5 leading-snug">{item.event}</p>
-                 </div>
-               ))}
-             </motion.div>
+          <div className="flex-grow overflow-y-auto p-4 bg-orange-50/30 custom-scrollbar">
+             <div className="flex flex-col gap-4">
+               {importantDates.length > 0 ? (
+                 importantDates.map((item, index) => (
+                   <div key={index} className="border-b border-orange-200 pb-2 last:border-0">
+                     {item.date ? (
+                       <p className="text-orange-600 font-bold text-xs uppercase tracking-wider">{item.date}</p>
+                     ) : (
+                       <p className="text-gray-400 font-bold text-[10px] uppercase tracking-wider italic">Date to be announced</p>
+                     )}
+                     <p className="text-orange-950 font-medium text-sm mt-0.5 leading-snug">{item.event}</p>
+                   </div>
+                 ))
+               ) : (
+                 <p className="text-gray-500 text-center text-sm italic mt-4">No upcoming dates in the next year.</p>
+               )}
+             </div>
           </div>
         </div>
 
-        {/* COLUMN 3: Upcoming Events */}
-        <div className="flex flex-col rounded-md shadow-md overflow-hidden bg-white border border-orange-200 h-full">
+        {/* COLUMN 3: Upcoming Events (Manual Scroll) */}
+        <div className="flex flex-col rounded-md shadow-md overflow-hidden bg-white border border-orange-200 h-[380px]">
           <div className="bg-gradient-to-r from-orange-600 to-orange-500 text-white font-bold py-3 px-4 text-center">
             Upcoming Events
           </div>
           <div className="h-32 w-full border-b border-orange-100 flex-shrink-0">
              <img src="/upcoming.jpg" alt="Events" className="w-full h-full object-cover" />
           </div>
-          <div className="bg-orange-50/30 flex-grow overflow-y-auto h-64 p-4">
+          <div className="bg-orange-50/30 flex-grow overflow-y-auto p-4 custom-scrollbar">
             <div className="space-y-4">
-              {upcomingFestivals.map((fest, idx) => (
-                <div key={idx} className="border-b border-orange-200/50 pb-3 last:border-0 last:pb-0">
-                  <div className="flex justify-between items-start mb-1">
-                    <p className="text-xs font-bold text-orange-600 uppercase tracking-wider">{fest.date}</p>
-                    <span className="text-[10px] text-gray-500 font-medium bg-white px-2 py-0.5 rounded shadow-sm border border-gray-100">{fest.day}</span>
+              {upcomingFestivals.length > 0 ? (
+                upcomingFestivals.map((fest, idx) => (
+                  <div key={idx} className="border-b border-orange-200/50 pb-3 last:border-0 last:pb-0">
+                    <div className="flex justify-between items-start mb-1">
+                      <p className="text-xs font-bold text-orange-600 uppercase tracking-wider">{fest.date}</p>
+                      <span className="text-[10px] text-gray-500 font-medium bg-white px-2 py-0.5 rounded shadow-sm border border-gray-100">{fest.day}</span>
+                    </div>
+                    <p className="text-sm text-gray-900 font-bold leading-tight mb-1">{fest.title}</p>
+                    <p className="text-xs text-orange-800 font-medium italic mb-2">{fest.tithi}</p>
+                    <p className="text-xs text-gray-600 leading-relaxed">{fest.desc}</p>
                   </div>
-                  <p className="text-sm text-gray-900 font-bold leading-tight mb-1">{fest.title}</p>
-                  <p className="text-xs text-orange-800 font-medium italic mb-2">{fest.tithi}</p>
-                  <p className="text-xs text-gray-600 leading-relaxed">{fest.desc}</p>
-                </div>
-              ))}
+                ))
+              ) : (
+                <p className="text-gray-500 text-center text-sm italic mt-4">No upcoming events in the next year.</p>
+              )}
             </div>
           </div>
         </div>
 
         {/* COLUMN 4: Serve to Asramam */}
-        <div className="flex flex-col rounded-md shadow-md overflow-hidden bg-white border border-orange-200 h-full">
+        <div className="flex flex-col rounded-md shadow-md overflow-hidden bg-white border border-orange-200 h-[380px]">
           <div className="bg-gradient-to-r from-orange-600 to-orange-500 text-white font-bold py-3 px-4 text-center">
             Serve to Asramam
           </div>
-          
           <Link to="/donations" onClick={() => window.scrollTo(0, 0)} className="h-32 w-full border-b border-orange-100 relative group cursor-pointer overflow-hidden flex-shrink-0 block">
              <img src="/donatenow.jpg" alt="Serve" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
              <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -177,43 +179,22 @@ export default function DashboardGrid() {
           
           <div className="p-4 bg-orange-50/30 flex-grow flex flex-col justify-center">
             <div className="flex flex-col space-y-1">
-              
-              <Link 
-                to="/e-hundi" 
-                onClick={() => window.scrollTo(0, 0)}
-                className="flex items-center justify-between py-2 border-b border-orange-200/50 text-sm font-medium text-orange-950 hover:text-orange-600 transition-colors"
-              >
+              <Link to="/e-hundi" onClick={() => window.scrollTo(0, 0)} className="flex items-center justify-between py-2 border-b border-orange-200/50 text-sm font-medium text-orange-950 hover:text-orange-600 transition-colors">
                 <span>E-Hundi</span>
                 <span className="text-orange-400">&rarr;</span>
               </Link>
-              
-              <Link 
-                to="/gosala-trust" 
-                onClick={() => window.scrollTo(0, 0)}
-                className="flex items-center justify-between py-2 border-b border-orange-200/50 text-sm font-medium text-orange-950 hover:text-orange-600 transition-colors"
-              >
+              <Link to="/gosala-trust" onClick={() => window.scrollTo(0, 0)} className="flex items-center justify-between py-2 border-b border-orange-200/50 text-sm font-medium text-orange-950 hover:text-orange-600 transition-colors">
                 <span>Gosala Trust</span>
                 <span className="text-orange-400">&rarr;</span>
               </Link>
-
-              <Link 
-                to="/asramam-development" 
-                onClick={() => window.scrollTo(0, 0)}
-                className="flex items-center justify-between py-2 border-b border-orange-200/50 text-sm font-medium text-orange-950 hover:text-orange-600 transition-colors"
-              >
+              <Link to="/asramam-development" onClick={() => window.scrollTo(0, 0)} className="flex items-center justify-between py-2 border-b border-orange-200/50 text-sm font-medium text-orange-950 hover:text-orange-600 transition-colors">
                 <span>Asramam Development </span>
                 <span className="text-orange-400">&rarr;</span>
               </Link>
-
-              <Link 
-                to="/maharshi-annaprasadam-trust" 
-                onClick={() => window.scrollTo(0, 0)}
-                className="flex items-center justify-between py-2 border-b border-orange-200/50 text-sm font-medium text-orange-950 hover:text-orange-600 transition-colors"
-              >
+              <Link to="/maharshi-annaprasadam-trust" onClick={() => window.scrollTo(0, 0)} className="flex items-center justify-between py-2 border-b border-orange-200/50 text-sm font-medium text-orange-950 hover:text-orange-600 transition-colors">
                 <span>Maharshi Annaprasadam Trust</span>
                 <span className="text-orange-400">&rarr;</span>
               </Link>
-
             </div>
           </div>
         </div>

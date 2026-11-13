@@ -2466,6 +2466,11 @@
   },
   {
     "year": "2026",
+    "monthDisplay": "December",
+    "fileName": "2026/2026 Dec.pdf"
+  },
+  {
+    "year": "2026",
     "monthDisplay": "February",
     "fileName": "2026/2026 Feb.pdf"
   },

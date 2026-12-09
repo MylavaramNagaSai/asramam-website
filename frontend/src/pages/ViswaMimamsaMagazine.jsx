@@ -5,10 +5,10 @@ import magazineData from '../data/magazineData.json';
 
 export default function ViswaMimamsaMagazine() {
   const startYear = 1947;
-  const endYear = 2026;
+  const endYear = 2027;
   const years = Array.from({ length: endYear - startYear + 1 }, (_, i) => (endYear - i).toString());
 
-  const [selectedYear, setSelectedYear] = useState('2026'); 
+  const [selectedYear, setSelectedYear] = useState('2027'); 
   const [searchQuery, setSearchQuery] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   
@@ -18,8 +18,8 @@ export default function ViswaMimamsaMagazine() {
   
   const baseUrl = import.meta.env.BASE_URL;
 
-  // Key Dates - UPDATED FOR DECEMBER
-  const decemberUnlockDate = new Date('2026-12-01T00:00:00+05:30');
+  // Key Dates - UPDATED FOR JANUARY 2027
+  const january2027UnlockDate = new Date('2027-01-01T00:00:00+05:30');
   const pubStartDate = useMemo(() => new Date('1947-11-01T00:00:00+05:30'), []); // Publication Start
 
   const monthOrder = {
@@ -101,13 +101,13 @@ export default function ViswaMimamsaMagazine() {
     // Exclude the 2026 Special Issue
     let baseData = magazineData.filter(mag => !(mag.year === '2026' && mag.monthDisplay === 'Special Issue'));
 
-    // FAIL-SAFE: Inject December 2026 so the tile always shows and locks correctly
-    const hasDecember2026 = baseData.some(mag => mag.year === '2026' && mag.monthDisplay === 'December');
-    if (!hasDecember2026) {
+    // FAIL-SAFE: Inject January 2027 so the tile always shows and locks correctly
+    const hasJanuary2027 = baseData.some(mag => mag.year === '2027' && mag.monthDisplay === 'January');
+    if (!hasJanuary2027) {
       baseData.push({
-        year: '2026',
-        monthDisplay: 'December',
-        fileName: '2026/2026 Dec.pdf'
+        year: '2027',
+        monthDisplay: 'January',
+        fileName: '2027/2027 Jan.pdf'
       });
     }
 
@@ -188,7 +188,7 @@ export default function ViswaMimamsaMagazine() {
           <Search className="absolute left-4 top-3.5 text-orange-600/50" size={20} />
           <input 
             type="text"
-            placeholder="Search across 80 years (e.g., 'October 1999')..."
+            placeholder="Search across 80 years (e.g., 'January 2027')..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-12 pr-4 py-3 bg-orange-50/50 border border-orange-100 rounded-2xl text-orange-950 placeholder-orange-900/40 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:bg-white transition-all text-sm md:text-base font-medium shadow-inner"
@@ -220,8 +220,8 @@ export default function ViswaMimamsaMagazine() {
                 <div className="max-h-80 overflow-y-auto p-3 grid grid-cols-3 gap-2 bg-gradient-to-b from-white to-orange-50/30 custom-scrollbar">
                   {years.map(y => {
                     const hasData = magazineData.some(m => m.year === y && !(m.year === '2026' && m.monthDisplay === 'Special Issue'));
-                    // Ensure 2026 always shows as available since we force-injected December
-                    const isAvailable = y === '2026' ? true : hasData;
+                    // Ensure 2027 and 2026 always show as available
+                    const isAvailable = (y === '2027' || y === '2026') ? true : hasData;
                     return (
                       <button
                         key={y}
@@ -254,7 +254,7 @@ export default function ViswaMimamsaMagazine() {
         <div className="bg-orange-100/80 text-orange-950 font-bold px-6 py-2.5 rounded-full text-sm border border-orange-200 shadow-sm">
           {searchQuery 
             ? `Searching all archives: Found ${filteredMagazines.length} matches` 
-            : `Publications from ${selectedYear}: ${filteredMagazines.length} Editions`
+            : `Publications from ${selectedYear}: ${filteredMagazines.length} ${filteredMagazines.length === 1 ? 'Edition' : 'Editions'}`
           }
         </div>
       </div>
@@ -269,10 +269,10 @@ export default function ViswaMimamsaMagazine() {
             filteredMagazines.map((mag, index) => {
               const cleanFileName = mag.fileName.split('/').pop();
               
-              // NEW LOCK LOGIC FOR DECEMBER
-              const isDecember2026 = mag.year === '2026' && mag.monthDisplay === 'December';
-              const isLocked = isDecember2026 && (currentTime < decemberUnlockDate);
-              const timeLeft = isLocked ? formatTimeLeft(decemberUnlockDate, currentTime) : null;
+              // NEW LOCK LOGIC FOR JANUARY 2027
+              const isJanuary2027 = mag.year === '2027' && mag.monthDisplay === 'January';
+              const isLocked = isJanuary2027 && (currentTime < january2027UnlockDate);
+              const timeLeft = isLocked ? formatTimeLeft(january2027UnlockDate, currentTime) : null;
               
               return (
                 <motion.div
